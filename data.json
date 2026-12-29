@@ -31,7 +31,9 @@
    "name": "WhatsApp Image 2026-12-16 at 14.18.54.jpeg"
   }
  ],
- "hidden": [],
+ "hidden": [
+  "m/t2.jpg"
+ ],
  "dates": {
   "media/my8g89c0ipt.png": {
    "to": "2027-01-03"
