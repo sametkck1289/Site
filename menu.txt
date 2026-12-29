@@ -1,0 +1,23 @@
+28.12.2026: Paşa Çorbası, Sebzeli Kebab, Bulgur Pilavı, Mevsim Meyvesi Elma
+29.12.2026: Süzme Mercimek Çorbası, Taze Fasulye, Soslu Makarna, Revani Tatlısı
+30.12.2026: Soğan Çorbası, Köri Soslu Tavuk, Bulgur Pilavı, Yoğurt
+31.12.2026: Havuç Çorbası, Barbunya Pilaki, Kremalı Makarna, Sütlaç
+02.01.2027: Domates Çorbası, Tavuklu Pilav, Ayran, Mevsim Meyvesi
+04.01.2027: Domates Çorbası, Patates Oturtma, Pirinç Pilavı, Mevsim Meyvesi Portakal
+05.01.2027: Süzme Mercimek Çorbası, T. Bezelye Yemeği, Makarna, Kemalpaşa Tatlısı
+06.01.2027: Ezogelin Çorbası, Tavuk Sote, Pirinç Pilavı, Yoğurt
+07.01.2027: Yoğurt Çorbası, Etli Kuru Fasulye, Pirinç Pilavı, Kakaolu Puding
+08.01.2027: Mercimek Çorbası, Ekmek Arası Tavuk Döner, Patates Kızartması, Ayran
+09.01.2027: Ezogelin Çorbası, Beşemel Soslu Makarna, Ayran, Mevsim Meyvesi
+11.01.2027: Tarhana Çorbası, Karnıyarık, Pirinç Pilavı, Mevsim Meyvesi
+12.01.2027: Mercimek Çorbası, Etli Karnabahar Yemeği, Makarna, Peynir Tatlısı
+13.01.2027: Domates Çorbası, Tavuk Şinitzel, Peynirli Erişte, Limonata
+14.01.2027: Süzme Mecimek Çorbası, Etli Patates Yemeği, Bulgur Pilavı, Keşkül
+15.01.2027: Ezogelin Çorbası, Pizza, Patates Kızartması, Ayran
+16.01.2027: Tarhana Çorbası, Mantı, Yoğurt, Karışık Kızartma
+18.01.2027: Mercimek Çorbası, Ekşili Köfte, Makarna, Mevsim Meyvesi Mandalina
+19.01.2027: Ezogelin Çorba, Etli Pırasa Yemeği, Fırın Makarna, Kakaolu Puding
+20.01.2027: Şehriye Çorbası, Gemici Usulu Kuru Fasulye, Mısırlı Pirinç Pilavı, Yoğurt
+21.01.2027: Mercimek Çorbası, Chicken Tenders, Soslu Makarna, Ayran
+22.01.2027: Tarhana Çorbası, Tavuklu Pilav, Ayran, Karışık Kızartma
+23.01.2027: Ezogelin Çorbası, Lahmacun, Ayran, Mevsim Meyvesi
