@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>İsabet Ekranı v16</title>
+<title>İsabet Ekranı v17</title>
 <style>
 :root{--w:min(100vw,56.25vh)}
 *{box-sizing:border-box;margin:0}
@@ -191,11 +191,13 @@ async function ghGet(p){const r=await fetch(ghU(p)+'?t='+Date.now(),{headers:ghH
 async function ghPut(p,b64,msg,sha){const r=await fetch(ghU(p),{method:'PUT',headers:{...ghH(),'Content-Type':'application/json'},body:JSON.stringify({message:msg,content:b64,sha})});if(!r.ok)throw new Error(ghErr(r.status)+await ghMsg(r))}
 async function ghDel(p){const f=await ghGet(p);if(!f)return;await fetch(ghU(p),{method:'DELETE',headers:{...ghH(),'Content-Type':'application/json'},body:JSON.stringify({message:'Silindi',sha:f.sha})})}
 async function ghUpdate(fn){
-  const f=await ghGet('data.json');let o={added:[],hidden:[],dates:{},sec:5};
-  if(f)o=JSON.parse(decodeURIComponent(escape(atob(f.content.replace(/\n/g,'')))));
-  o.added=o.added||[];o.hidden=o.hidden||[];o.dates=o.dates||{};fn(o);
-  await ghPut('data.json',btoa(unescape(encodeURIComponent(JSON.stringify(o,null,1)))),'İçerik güncellendi',f&&f.sha);
-  S=o;await load();play();
+  for(let t=0;;t++){
+    const f=await ghGet('data.json');let o={added:[],hidden:[],dates:{},sec:5};
+    if(f)o=JSON.parse(decodeURIComponent(escape(atob(f.content.replace(/\n/g,'')))));
+    o.added=o.added||[];o.hidden=o.hidden||[];o.dates=o.dates||{};fn(o);
+    try{await ghPut('data.json',btoa(unescape(encodeURIComponent(JSON.stringify(o,null,1)))),'İçerik güncellendi',f&&f.sha);S=o;await load();play();return}
+    catch(x){if(t<3&&/409|422/.test(x.message)){await new Promise(r=>setTimeout(r,800));continue}throw x}
+  }
 }
 const b64=f=>new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.readAsDataURL(f)});
 const needToken=()=>{if(S&&!gh.token){say('Değişiklik yapmak için aşağıdaki "Ortak kayıt" bölümüne anahtarı girin.');return true}return false};
@@ -204,20 +206,28 @@ async function pullData(first){
   try{const r=await fetch('data.json?'+Date.now(),{cache:'no-store'});
     if(r.ok){const j=await r.json();if(JSON.stringify(j)!==JSON.stringify(S)){S=j;await load();if(!first)play()}}}catch(e){}
 }
-async function addFiles(e,type){
-  const fl=[...e.target.files];e.target.value='';if(!fl.length)return;say(fl.length+' dosya seçildi: '+fl.map(f=>f.name).join(', '));if(needToken())return;
-  if(gh.token){
-    try{for(const f of fl){
-      if(f.size>35*1024*1024){say(f.name+' 35 MB\'tan büyük, yüklenemez');continue}
+let q=Promise.resolve();const MAXMB=80;
+function addFiles(e,type){
+  const fl=[...e.target.files];e.target.value='';if(!fl.length)return;
+  say(fl.length+' dosya seçildi: '+fl.map(f=>f.name+' ('+Math.round(f.size/1048576)+' MB)').join(', '));
+  if(needToken())return;
+  if(gh.token){q=q.then(()=>addShared(fl,type));return}
+  if(!db){say('Bu tarayıcı dosya kaydetmeye izin vermiyor. Siteyi internet adresinden açın.');return}
+  (async()=>{try{for(const f of fl)await run('media','readwrite',s=>s.add(f));say('Yalnızca bu cihaza eklendi (ortak kayıt kapalı).')}catch(x){say('Eklenemedi: cihazda yer kalmamış olabilir')}load()})();
+}
+async function addShared(fl,type){
+  let ok=0;const fail=[];
+  for(let i=0;i<fl.length;i++){const f=fl[i],mb=Math.round(f.size/1048576);
+    if(f.size>MAXMB*1048576){fail.push(f.name+': '+mb+' MB, sınır '+MAXMB+' MB');continue}
+    try{
       const ext=(f.name.split('.').pop()||'bin').toLowerCase().replace(/[^a-z0-9]/g,'');
       const id=Date.now().toString(36)+Math.random().toString(36).slice(2,5),file='media/'+id+'.'+ext;
-      say(f.name+' yükleniyor…');await ghPut(file,await b64(f),'Dosya eklendi');
-      await ghUpdate(o=>o.added.push({id,type,file,name:f.name}));
-    }say('Eklendi. Televizyonda 2-10 dakika içinde görünür.')}catch(x){say('Gönderilemedi: '+(x&&x.message||x))}
-    return}
-  if(!db){say('Bu tarayıcı dosya kaydetmeye izin vermiyor. Siteyi internet adresinden açın.');return}
-  try{for(const f of fl)await run('media','readwrite',s=>s.add(f));say('Yalnızca bu cihaza eklendi (ortak kayıt kapalı).')}catch(x){say('Eklenemedi: cihazda yer kalmamış olabilir')}
-  load();
+      say((i+1)+'/'+fl.length+' yükleniyor: '+f.name+' ('+mb+' MB). Bekleyin…');
+      await ghPut(file,await b64(f),'Dosya eklendi');
+      await ghUpdate(o=>o.added.push({id,type,file,name:f.name}));ok++;
+    }catch(x){fail.push(f.name+': '+(x&&x.message||x))}
+  }
+  say((ok?ok+' dosya eklendi. ':'Hiçbir dosya eklenemedi. ')+(fail.length?'EKLENEMEYENLER → '+fail.join(' | '):'Televizyonda 2-10 dakika içinde görünür.'));
 }
 $('files').onchange=e=>addFiles(e,'image');$('vfiles').onchange=e=>addFiles(e,'video');
 
